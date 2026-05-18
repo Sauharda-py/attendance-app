@@ -1,15 +1,15 @@
 import streamlit as st 
-
+from src.screens.HomeScreen import homeScreen
+from src.screens.StudentScreen import studentScreen
+from src.screens.TeacherScreen import teacherScreen
 def main():
-    st.title("Hello there")
-    name = st.text_input("Enter your name")
-    
-    c1,c2 = st.columns(2,gap="small")
-    
-    with c1:
-        if st.button("Button1",type='primary',key='nameButton',width='stretch'):
-            print(name)
-    with c2:
-        if st.button("Button2",type="secondary",key="btn2",width='stretch'):
-            print(name)
+    if 'login_type' not in st.session_state:
+        st.session_state['login_type']=None
+    match st.session_state['login_type']:
+        case 'teacher':
+            teacherScreen()
+        case 'student':
+            studentScreen()
+        case None:
+            homeScreen()
 main()
